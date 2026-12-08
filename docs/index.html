@@ -1,37 +1,30 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LPM Registry — Пакеты и расширения LunaC++26/29</title>
+  <title>LPM Registry — Пакеты LunaC++26/29</title>
   <meta name="description" content="Официальный реестр пакетов, NPABI-библиотек, расширений компилятора и правил линтера для LunaC++26/29." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#" class="brand" id="brandHome">
-        <span class="brand-mark">☾</span>
-        <span class="brand-text">
-          <strong>LPM</strong>
-          <span class="brand-sub">LunaC++ Registry</span>
-        </span>
-        <span class="badge badge-npabi">NPABI · C++26/29</span>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-logo" aria-hidden="true">☾</span>
+        <span class="brand-name">lpm</span>
+        <span class="separator">/</span>
+        <span class="brand-sub">registry</span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Навигация">
         <a href="#packages" class="nav-link active">Пакеты</a>
+        <a href="#quality" class="nav-link">Стандарты качества</a>
         <a href="#publish" class="nav-link">Публикация</a>
-        <a href="https://github.com/tozhievr/lunacpp-packages" target="_blank" rel="noopener" class="nav-link nav-gh">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-          </svg>
-          GitHub
+        <a href="https://github.com/tozhievr/lunacpp-packages" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+          GitHub ↗
         </a>
       </nav>
     </div>
@@ -40,119 +33,134 @@
   <main>
     <section class="hero">
       <div class="container hero-inner">
-        <div class="hero-pill">
-          <span class="dot"></span>
-          Официальный реестр · <span class="mono">tozhievr/lunacpp-packages</span>
+        <div class="hero-meta">
+          <span class="badge">LunaC++26/29</span>
+          <span class="badge badge-secondary">NPABI · 0 #include</span>
+          <span class="badge badge-secondary mono">tozhievr/lunacpp-packages</span>
         </div>
-        <h1>Реестр пакетов и расширений <span class="gradient-text">LunaC++26/29</span></h1>
-        <p class="hero-desc">
-          Модульные NPABI-библиотеки без <code class="inline-code">#include</code>, CLI-утилиты,
-          DLL-паки правил <code class="inline-code">lunalint</code> и расширения компилятора.
-          Установка в одну команду прямо через GitHub API.
+        <h1>Реестр пакетов LunaC++</h1>
+        <p class="lead">
+          Проверенные модульные библиотеки, CLI-утилиты, пакеты правил <code class="code">lunalint</code>
+          и расширения тулчейна. Работает напрямую через GitHub API без git и конфигурации.
         </p>
 
-        <div class="search-wrap">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="search-bar">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input id="searchInput" type="search" placeholder="Поиск пакетов, библиотек, расширений... (нажмите /)" autocomplete="off" />
+          <input id="searchInput" type="search" placeholder="Поиск пакетов..." autocomplete="off" />
           <kbd class="kbd">/</kbd>
-        </div>
-
-        <div class="stats-row" id="statsRow">
-          <div class="stat-card">
-            <span class="stat-val" id="statTotal">—</span>
-            <span class="stat-label">Всего пакетов</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-val" id="statLibs">—</span>
-            <span class="stat-label">Библиотек (lib)</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-val" id="statLint">—</span>
-            <span class="stat-label">Линтер-паков</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-val" id="statExt">—</span>
-            <span class="stat-label">Расширений &amp; CLI</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="catalog" id="packages">
+    <section class="section" id="packages">
       <div class="container">
         <div class="toolbar">
-          <div class="filters" id="kindFilters">
-            <button class="filter-btn active" data-kind="all">Все</button>
-            <button class="filter-btn" data-kind="lib">Библиотеки</button>
-            <button class="filter-btn" data-kind="app">Приложения</button>
-            <button class="filter-btn" data-kind="lint-pack">Линтер-паки</button>
-            <button class="filter-btn" data-kind="extension">Расширения</button>
+          <div class="tabs" id="kindFilters" role="tablist">
+            <button class="tab active" data-kind="all">Все <span class="tab-count" id="countAll">0</span></button>
+            <button class="tab" data-kind="lib">Библиотеки</button>
+            <button class="tab" data-kind="app">Приложения</button>
+            <button class="tab" data-kind="lint-pack">Линтер-паки</button>
+            <button class="tab" data-kind="extension">Расширения</button>
           </div>
-          <div class="toolbar-right">
-            <select id="targetFilter" class="select-input" aria-label="Платформа">
+          <div class="toolbar-actions">
+            <select id="targetFilter" class="select" aria-label="Платформа">
               <option value="all">Все платформы</option>
               <option value="win11">win11</option>
               <option value="nextos">nextos</option>
             </select>
-            <button id="refreshBtn" class="btn btn-ghost" title="Обновить список из GitHub">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                <path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-                <path d="M16 16h5v5"/>
-              </svg>
-              Обновить
-            </button>
+            <button id="refreshBtn" class="btn btn-outline btn-sm">Обновить</button>
           </div>
         </div>
 
-        <div id="packagesGrid" class="packages-grid">
-          <div class="loading-state">Загрузка реестра из GitHub...</div>
+        <div id="packagesGrid" class="grid">
+          <div class="state-box">Загрузка индекса из GitHub...</div>
         </div>
       </div>
     </section>
 
-    <section class="publish-section" id="publish">
+    <section class="section section-border" id="quality">
       <div class="container">
-        <div class="publish-card">
-          <div class="publish-head">
-            <div>
-              <h2>Быстрый старт и публикация пакетов</h2>
-              <p>LPM 2.1 работает автономно через встроенный GitHub API — без git, без конфигурации и без лишних зависимостей.</p>
+        <div class="section-head">
+          <div>
+            <h2>Стандарты качества пакетов</h2>
+            <p class="muted">Обязательные требования, проверяемые CI-конвейером реестра перед публикацией.</p>
+          </div>
+          <a href="https://github.com/tozhievr/lunacpp-packages/blob/main/QUALITY_STANDARDS.md" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Полная спецификация ↗
+          </a>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-top">
+              <span class="rule-tag">01 · NPABI</span>
+              <span class="badge badge-secondary">Обязательно</span>
             </div>
-            <span class="badge badge-version">lpm 2.1.0+</span>
+            <h3>Ноль #include и модули по папкам</h3>
+            <p>Библиотечные модули <code class="code">.ixx</code> обязаны использовать только <code class="code">import</code> без препроцессорных заголовков и экспортировать чистый публичный API.</p>
           </div>
 
-          <div class="steps-grid">
-            <div class="step-box">
-              <div class="step-num">01</div>
-              <h3>Создайте пакет</h3>
-              <p>Поддерживаются <code>--lib</code>, <code>--app</code>, <code>--lint-pack</code> и <code>--extension</code>.</p>
-              <div class="cmd-box">
-                <code>lpm init my_lib --lib --target=win11</code>
-                <button class="copy-btn" data-copy="lpm init my_lib --lib --target=win11" title="Копировать">Копировать</button>
-              </div>
+          <div class="rule-card">
+            <div class="rule-top">
+              <span class="rule-tag">02 · Тестирование</span>
+              <span class="badge badge-secondary">tests/</span>
             </div>
+            <h3>Достаточное покрытие тестами</h3>
+            <p>Каждый пакет обязан содержать каталог <code class="code">tests/</code> с unit-тестами основного API, граничных случаев, экранирования и обработки ошибок (<code class="code">std::expected</code>).</p>
+          </div>
 
-            <div class="step-box">
-              <div class="step-num">02</div>
-              <h3>Авторизуйтесь и опубликуйте</h3>
-              <p>LPM загрузит файлы в реестр и автоматически обновит <code>index.json</code>.</p>
-              <div class="cmd-box">
-                <code>lpm login &lt;TOKEN&gt; &amp;&amp; lpm publish --remote</code>
-                <button class="copy-btn" data-copy="lpm publish --remote" title="Копировать">Копировать</button>
-              </div>
+          <div class="rule-card">
+            <div class="rule-top">
+              <span class="rule-tag">03 · Производительность</span>
+              <span class="badge badge-secondary">bench/</span>
             </div>
+            <h3>Бенчмарки и бюджет аллокаций</h3>
+            <p>Каталог <code class="code">bench/</code> с воспроизводимыми замерами (ops/sec, MB/s, p50/p99) и публикацией результатов в <code class="code">README.md</code>. Без скрытых O(N²) узких мест.</p>
+          </div>
 
-            <div class="step-box">
-              <div class="step-num">03</div>
-              <h3>Установите и обновите</h3>
-              <p>Библиотеки ставятся локально в <code>.lpm/packages/</code>, расширения — глобально.</p>
-              <div class="cmd-box">
-                <code>lpm update &amp;&amp; lpm add my_lib</code>
-                <button class="copy-btn" data-copy="lpm update && lpm add my_lib" title="Копировать">Копировать</button>
-              </div>
+          <div class="rule-card">
+            <div class="rule-top">
+              <span class="rule-tag">04 · Безопасность &amp; Стиль</span>
+              <span class="badge badge-secondary">lunalint + lunafmt</span>
+            </div>
+            <h3>Чистый проход линтера</h3>
+            <p>Ноль ошибок безопасности (<code class="code">lunalint --sound=strict</code>), форматирование через <code class="code">lunafmt</code>, LunaDocs-комментарии (<code class="code">/** @brief */</code>) и проверка <code class="code">fnv1a64</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="publish">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Публикация и использование</h2>
+            <p class="muted">Минимальный цикл работы с <code class="code">lpm 2.1</code> из любого терминала.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-label">1. Инициализация</span>
+            <div class="cmd">
+              <code>lpm init my_lib --lib --target=win11</code>
+              <button class="copy-btn" data-copy="lpm init my_lib --lib --target=win11">Копировать</button>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-label">2. Публикация в реестр</span>
+            <div class="cmd">
+              <code>lpm publish --remote</code>
+              <button class="copy-btn" data-copy="lpm publish --remote">Копировать</button>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-label">3. Установка / обновление</span>
+            <div class="cmd">
+              <code>lpm update &amp;&amp; lpm add luna-json</code>
+              <button class="copy-btn" data-copy="lpm update && lpm add luna-json">Копировать</button>
             </div>
           </div>
         </div>
@@ -162,76 +170,68 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>LunaC++26/29 Official Package Registry · NPABI</span>
+      <span>LunaC++26/29 Package Registry · NPABI</span>
       <div class="footer-links">
         <a href="https://github.com/tozhievr/lunacpp-packages/blob/main/index.json" target="_blank" rel="noopener">index.json</a>
-        <a href="https://github.com/tozhievr/lunacpp-packages" target="_blank" rel="noopener">Репозиторий</a>
+        <a href="https://github.com/tozhievr/lunacpp-packages/blob/main/QUALITY_STANDARDS.md" target="_blank" rel="noopener">Стандарты</a>
+        <a href="https://github.com/tozhievr/lunacpp-packages" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <!-- Package Detail Modal -->
-  <div id="pkgModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
+  <!-- Package Detail Dialog -->
+  <div id="pkgModal" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog">
+      <div class="dialog-header">
         <div>
-          <div class="modal-title-row">
+          <div class="dialog-title-row">
             <h2 id="modalTitle">package</h2>
             <span id="modalKindBadge" class="badge">lib</span>
-            <span id="modalTargetBadge" class="badge badge-muted">win11</span>
+            <span id="modalTargetBadge" class="badge badge-secondary">win11</span>
           </div>
-          <p id="modalDesc" class="modal-desc"></p>
+          <p id="modalDesc" class="muted dialog-desc"></p>
         </div>
-        <button id="modalClose" class="icon-close" aria-label="Закрыть">✕</button>
+        <button id="modalClose" class="btn-icon" aria-label="Закрыть">✕</button>
       </div>
 
-      <div class="modal-body">
-        <div class="modal-controls">
-          <label class="version-picker">
-            <span>Версия:</span>
-            <select id="modalVersionSelect" class="select-input"></select>
-          </label>
-          <a id="modalGithubLink" href="#" target="_blank" rel="noopener" class="btn btn-ghost">Исходники на GitHub ↗</a>
-        </div>
+      <div class="dialog-toolbar">
+        <label class="version-wrap">
+          <span>Версия</span>
+          <select id="modalVersionSelect" class="select"></select>
+        </label>
+        <a id="modalGithubLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Исходники ↗</a>
+      </div>
 
-        <div class="cmd-group">
-          <div class="cmd-item">
-            <span class="cmd-label">Установка</span>
-            <div class="cmd-box">
-              <code id="cmdInstall">lpm add pkg</code>
-              <button class="copy-btn" id="copyInstallBtn">Копировать</button>
-            </div>
-          </div>
-          <div class="cmd-item">
-            <span class="cmd-label">Обновление до выбранной версии</span>
-            <div class="cmd-box">
-              <code id="cmdUpdate">lpm update &amp;&amp; lpm add pkg@0.1.0</code>
-              <button class="copy-btn" id="copyUpdateBtn">Копировать</button>
-            </div>
-          </div>
-          <div class="cmd-item" id="cmdImportWrap">
-            <span class="cmd-label">Импорт в коде LunaC++26</span>
-            <div class="cmd-box">
-              <code id="cmdImport">import pkg.core;</code>
-              <button class="copy-btn" id="copyImportBtn">Копировать</button>
-            </div>
+      <div class="dialog-cmds">
+        <div>
+          <span class="field-label">Установка</span>
+          <div class="cmd">
+            <code id="cmdInstall">lpm add pkg</code>
+            <button class="copy-btn" id="copyInstallBtn">Копировать</button>
           </div>
         </div>
-
-        <div class="meta-strip">
-          <div><span class="meta-k">Integrity</span><code id="modalIntegrity" class="mono">—</code></div>
-          <div><span class="meta-k">ABI</span><code class="mono">NPABI (0 #include)</code></div>
+        <div>
+          <span class="field-label">Обновление</span>
+          <div class="cmd">
+            <code id="cmdUpdate">lpm update &amp;&amp; lpm add pkg@1.0.0</code>
+            <button class="copy-btn" id="copyUpdateBtn">Копировать</button>
+          </div>
         </div>
+      </div>
 
-        <div class="readme-panel">
-          <div class="readme-head">README.md</div>
-          <div id="modalReadme" class="readme-body">Загрузка документации...</div>
-        </div>
+      <div class="dialog-meta">
+        <span>Integrity: <code id="modalIntegrity" class="mono">—</code></span>
+        <span>ABI: <code class="mono">NPABI</code></span>
+      </div>
+
+      <div class="readme-box">
+        <div class="readme-bar">README.md</div>
+        <pre id="modalReadme" class="readme-content">Загрузка...</pre>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite">Скопировано в буфер обмена</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Скопировано</div>
   <script src="app.js"></script>
 </body>
 </html>
