@@ -1,0 +1,11 @@
+{
+  "name": "luna-json",
+  "version": "1.0.1",
+  "kind": "lib",
+  "target": "any",
+  "abi": "NPABI",
+  "description": "Кроссплатформенный (win11 + nextos) zero-#include RFC 8259 JSON DOM и C++26/29 рефлексивная сериализация структур без макросов.",
+  "license": "MIT",
+  "author": "tozhievr",
+  "dependencies": {}
+}
