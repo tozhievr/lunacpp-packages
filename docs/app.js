@@ -24,7 +24,7 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+  t._timer = setTimeout(() => t.classList.remove("show"), 1800);
 }
 
 async function copyText(text) {
@@ -56,9 +56,17 @@ function updateCommand(pkg, version) {
     : `lpm update && lpm add ${pkg.name}@${ver}`;
 }
 
+function escapeHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 async function fetchIndex() {
   const grid = $("#packagesGrid");
-  grid.innerHTML = `<div class="loading-state">Загрузка индекса из GitHub...</div>`;
+  grid.innerHTML = `<div class="state-box">Загрузка индекса из GitHub...</div>`;
 
   const sources = [
     { url: INDEX_API_URL, headers: { Accept: "application/vnd.github.raw+json" } },
@@ -72,7 +80,7 @@ async function fetchIndex() {
       if (!res.ok) continue;
       const data = await res.json();
       allPackages = Array.isArray(data.packages) ? data.packages : [];
-      updateStats();
+      $("#countAll").textContent = allPackages.length;
       renderPackages();
       return;
     } catch {
@@ -80,30 +88,7 @@ async function fetchIndex() {
     }
   }
 
-  grid.innerHTML = `
-    <div class="empty-state">
-      <h3>Не удалось загрузить index.json</h3>
-      <p>Проверьте доступность репозитория <code class="inline-code">${REPO_OWNER}/${REPO_NAME}</code> и попробуйте обновить страницу.</p>
-    </div>`;
-}
-
-function updateStats() {
-  const total = allPackages.length;
-  const libs = allPackages.filter((p) => p.kind === "lib").length;
-  const lints = allPackages.filter((p) => p.kind === "lint-pack").length;
-  const exts = allPackages.filter((p) => p.kind === "extension" || p.kind === "app").length;
-  $("#statTotal").textContent = total;
-  $("#statLibs").textContent = libs;
-  $("#statLint").textContent = lints;
-  $("#statExt").textContent = exts;
-}
-
-function escapeHtml(s) {
-  return String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  grid.innerHTML = `<div class="state-box"><h3>Не удалось загрузить index.json</h3><p>Проверьте доступность репозитория ${REPO_OWNER}/${REPO_NAME}.</p></div>`;
 }
 
 function renderPackages() {
@@ -122,52 +107,43 @@ function renderPackages() {
 
   if (allPackages.length === 0) {
     grid.innerHTML = `
-      <div class="empty-state">
-        <h3>В реестре пока нет опубликованных пакетов</h3>
-        <p>Опубликуйте первую библиотеку, линтер-пак или расширение прямо из терминала командой <code class="inline-code">lpm publish --remote</code> — она мгновенно появится здесь.</p>
-        <div class="cmd-box" style="max-width:440px;margin:0 auto;">
-          <code>lpm init my_lib --lib &amp;&amp; cd my_lib &amp;&amp; lpm publish --remote</code>
-          <button class="copy-btn" data-copy="lpm init my_lib --lib && cd my_lib && lpm publish --remote">Копировать</button>
-        </div>
+      <div class="state-box">
+        <h3>В реестре пока нет пакетов</h3>
+        <p>Опубликуйте первый пакет командой <code class="code">lpm publish --remote</code>.</p>
       </div>`;
     return;
   }
 
   if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>Ничего не найдено</h3>
-        <p>По запросу «${escapeHtml(searchQuery)}» с выбранными фильтрами пакетов нет.</p>
-      </div>`;
+    grid.innerHTML = `<div class="state-box"><h3>Ничего не найдено</h3><p>По запросу «${escapeHtml(searchQuery)}» пакетов нет.</p></div>`;
     return;
   }
 
   grid.innerHTML = filtered
     .map((pkg) => {
       const cmd = installCommand(pkg, pkg.latest);
-      const kindClass = `badge-${pkg.kind || "lib"}`;
       const kindLabel = KIND_LABELS[pkg.kind] || pkg.kind || "lib";
       const versionsCount = Array.isArray(pkg.versions) ? pkg.versions.length : 1;
       return `
       <article class="pkg-card" data-pkg="${escapeHtml(pkg.name)}">
-        <div class="pkg-head">
+        <div class="pkg-top">
           <div>
             <h3 class="pkg-name">${escapeHtml(pkg.name)}</h3>
             <div class="pkg-badges">
-              <span class="badge ${kindClass}">${escapeHtml(kindLabel)}</span>
-              <span class="badge badge-muted">${escapeHtml(pkg.target || "win11")}</span>
+              <span class="badge badge-outline">${escapeHtml(kindLabel)}</span>
+              <span class="badge badge-secondary">${escapeHtml(pkg.target || "win11")}</span>
             </div>
           </div>
-          <span class="badge badge-version">v${escapeHtml(pkg.latest || "0.1.0")}</span>
+          <span class="badge badge-secondary mono">v${escapeHtml(pkg.latest || "0.1.0")}</span>
         </div>
         <p class="pkg-desc">${escapeHtml(pkg.description || "Пакет LunaC++26/29 (NPABI)")}</p>
-        <div class="cmd-box" onclick="event.stopPropagation()">
+        <div class="cmd" onclick="event.stopPropagation()">
           <code>${escapeHtml(cmd)}</code>
           <button class="copy-btn" data-copy="${escapeHtml(cmd)}">Копировать</button>
         </div>
         <div class="pkg-foot">
           <span class="mono">${escapeHtml((pkg.integrity || "").slice(0, 20) || "NPABI")}</span>
-          <span>${versionsCount} ${versionsCount === 1 ? "версия" : "версий"} · подробнее →</span>
+          <span>${versionsCount} ${versionsCount === 1 ? "версия" : "версий"} →</span>
         </div>
       </article>`;
     })
@@ -181,11 +157,7 @@ async function openPackageModal(pkgName) {
 
   $("#modalTitle").textContent = pkg.name;
   $("#modalDesc").textContent = pkg.description || "Пакет LunaC++26/29 (NPABI)";
-
-  const kindBadge = $("#modalKindBadge");
-  kindBadge.className = `badge badge-${pkg.kind || "lib"}`;
-  kindBadge.textContent = KIND_LABELS[pkg.kind] || pkg.kind || "lib";
-
+  $("#modalKindBadge").textContent = KIND_LABELS[pkg.kind] || pkg.kind || "lib";
   $("#modalTargetBadge").textContent = pkg.target || "win11";
   $("#modalIntegrity").textContent = pkg.integrity || "—";
 
@@ -194,10 +166,8 @@ async function openPackageModal(pkgName) {
   sel.innerHTML = versions.map((v) => `<option value="${escapeHtml(v)}">v${escapeHtml(v)}</option>`).join("");
   sel.value = pkg.latest || versions[0];
 
-  $("#cmdImportWrap").style.display = pkg.kind === "lib" ? "" : "none";
   updateModalCommands(sel.value);
   $("#pkgModal").classList.remove("hidden");
-
   await loadPackageReadme(pkg.name, sel.value);
 }
 
@@ -205,14 +175,10 @@ function updateModalCommands(ver) {
   if (!activeModalPkg) return;
   const inst = installCommand(activeModalPkg, ver);
   const upd = updateCommand(activeModalPkg, ver);
-  const imp = `import ${activeModalPkg.name}.core;`;
-
   $("#cmdInstall").textContent = inst;
   $("#copyInstallBtn").dataset.copy = inst;
   $("#cmdUpdate").textContent = upd;
   $("#copyUpdateBtn").dataset.copy = upd;
-  $("#cmdImport").textContent = imp;
-  $("#copyImportBtn").dataset.copy = imp;
   $("#modalGithubLink").href = `https://github.com/${REPO_OWNER}/${REPO_NAME}/tree/${REPO_BRANCH}/packages/${activeModalPkg.name}/${ver}`;
 }
 
@@ -227,12 +193,11 @@ async function loadPackageReadme(name, ver) {
       return;
     }
   } catch {
-    // fallback below
+    // ignore
   }
   box.textContent = "README.md для этой версии не найден.";
 }
 
-// Event listeners
 document.addEventListener("click", (e) => {
   const copyBtn = e.target.closest("[data-copy]");
   if (copyBtn) {
@@ -251,9 +216,9 @@ document.addEventListener("click", (e) => {
 });
 
 $("#kindFilters").addEventListener("click", (e) => {
-  const btn = e.target.closest(".filter-btn");
+  const btn = e.target.closest(".tab");
   if (!btn) return;
-  document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
   btn.classList.add("active");
   activeKind = btn.dataset.kind;
   renderPackages();
