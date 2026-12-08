@@ -3,12 +3,12 @@
   "packages": [
     {
       "name": "luna-json",
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "kind": "lib",
-      "target": "win11",
-      "description": "Zero-#include RFC 8259 JSON DOM и C++26/29 рефлексивная сериализация/десериализация структур без макросов.",
-      "integrity": "fnv1a64:a7eb82c1f82226ae",
-      "versions": ["1.0.0"]
+      "target": "any",
+      "description": "Кроссплатформенный (win11 + nextos) zero-#include RFC 8259 JSON DOM и C++26/29 рефлексивная сериализация структур без макросов.",
+      "integrity": "fnv1a64:aa36a1157767f32a",
+      "versions": ["1.0.0", "1.0.1"]
     }
   ]
 }
