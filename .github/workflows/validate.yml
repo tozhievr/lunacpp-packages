@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate index.json & package manifests
+      - name: Validate index.json, NPABI, tests/ & bench/ quality gates
         run: |
           python3 - <<'EOF'
           import json, pathlib, sys
@@ -26,17 +26,31 @@ jobs:
               for ver in entry.get("versions", []):
                   pdir = pathlib.Path("packages") / name / ver
                   manifest = pdir / "lpm.json"
+                  readme = pdir / "README.md"
                   assert manifest.exists(), f"Missing {manifest}"
+                  assert readme.exists(), f"Missing {readme}"
+
                   m = json.loads(manifest.read_text(encoding="utf-8"))
                   assert m["name"] == name, f"Name mismatch in {manifest}"
                   assert m["version"] == ver, f"Version mismatch in {manifest}"
-                  # NPABI check for library modules
+                  assert m.get("description"), f"Missing description in {manifest}"
+
                   if m.get("kind") == "lib":
-                      for ixx in pdir.rglob("*.ixx"):
+                      # Quality Gate 1: NPABI (0 #include)
+                      ixx_files = list(pdir.rglob("*.ixx"))
+                      assert len(ixx_files) > 0, f"No .ixx modules in {pdir}"
+                      for ixx in ixx_files:
                           txt = ixx.read_text(encoding="utf-8", errors="ignore")
                           for line in txt.splitlines():
                               if line.lstrip().startswith("#include"):
                                   print(f"ERROR: NPABI violation (#include) in {ixx}")
                                   sys.exit(1)
-          print(f"Registry OK: {len(pkgs)} package(s) validated.")
+                      # Quality Gate 2: tests/ required
+                      tests_dir = pdir / "tests"
+                      assert tests_dir.exists() and any(tests_dir.rglob("*")), f"Missing tests/ in {pdir}"
+                      # Quality Gate 3: bench/ required
+                      bench_dir = pdir / "bench"
+                      assert bench_dir.exists() and any(bench_dir.rglob("*")), f"Missing bench/ in {pdir}"
+
+          print(f"Registry Quality Gates OK: {len(pkgs)} package(s) validated.")
           EOF
