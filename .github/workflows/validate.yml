@@ -1,0 +1,42 @@
+name: Validate LunaC++ Package Registry
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate index.json & package manifests
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, sys
+
+          idx = json.loads(pathlib.Path("index.json").read_text(encoding="utf-8"))
+          assert idx.get("registryVersion") == 1, "Invalid registryVersion"
+          pkgs = idx.get("packages", [])
+          assert isinstance(pkgs, list), "packages must be a list"
+
+          for entry in pkgs:
+              name = entry["name"]
+              for ver in entry.get("versions", []):
+                  pdir = pathlib.Path("packages") / name / ver
+                  manifest = pdir / "lpm.json"
+                  assert manifest.exists(), f"Missing {manifest}"
+                  m = json.loads(manifest.read_text(encoding="utf-8"))
+                  assert m["name"] == name, f"Name mismatch in {manifest}"
+                  assert m["version"] == ver, f"Version mismatch in {manifest}"
+                  # NPABI check for library modules
+                  if m.get("kind") == "lib":
+                      for ixx in pdir.rglob("*.ixx"):
+                          txt = ixx.read_text(encoding="utf-8", errors="ignore")
+                          for line in txt.splitlines():
+                              if line.lstrip().startswith("#include"):
+                                  print(f"ERROR: NPABI violation (#include) in {ixx}")
+                                  sys.exit(1)
+          print(f"Registry OK: {len(pkgs)} package(s) validated.")
+          EOF
