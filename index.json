@@ -1,4 +1,14 @@
 {
   "registryVersion": 1,
-  "packages": []
+  "packages": [
+    {
+      "name": "luna-json",
+      "latest": "1.0.0",
+      "kind": "lib",
+      "target": "win11",
+      "description": "Zero-#include RFC 8259 JSON DOM и C++26/29 рефлексивная сериализация/десериализация структур без макросов.",
+      "integrity": "fnv1a64:a7eb82c1f82226ae",
+      "versions": ["1.0.0"]
+    }
+  ]
 }
